@@ -82,43 +82,6 @@ a:focus-visible {
     color: #26719f;
 }
 
-/* The projects page: a line or two about each project, so the block is
-   wider than the business card's. The padding keeps the text off the
-   screen's edges on a phone; the bottom one keeps the last line clear of
-   the fixed Privacy link. */
-.info-block--wide {
-    box-sizing: border-box;
-    max-width: 36rem;
-    padding: 0 1.25rem 3rem;
-}
-
-.projects {
-    list-style: none;
-    padding-left: 0;
-}
-
-.projects > li {
-    margin-bottom: 1.5rem;
-}
-
-.projects h3 {
-    font-size: 1.125rem;
-    font-weight: 700;
-    margin: 0 0 0.25rem;
-}
-
-.projects p {
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    margin: 0 0 0.5rem;
-}
-
-/* Its sub-links take the site's usual list back. */
-.projects ul {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-}
-
 /* A link that does not exist yet. The grey is the footer's: 4.5:1. */
 .soon {
     color: #65717d;

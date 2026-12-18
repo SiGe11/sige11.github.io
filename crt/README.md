@@ -109,7 +109,7 @@ to the normal site), `swarm.exe`, `writeup.sh`.
 
 Edit points: `PROFILE` in `vfs.js` is what `about.txt` says (the links under
 it are the `sameAs` list in the page's JSON-LD — the Person on `index.html`,
-its `author` on `projects.html` and `lightweight-blocker.html` — so every page lists the same
+its `author` on `projects.html` and the project pages — so every page lists the same
 profiles); one more entry in `entries`
 adds a file, which the shell then lists, cats and completes on its own; one
 more entry in `COMMANDS` adds a command; `CURVE` in `crt.js` is the tube's

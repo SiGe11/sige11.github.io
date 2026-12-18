@@ -8,7 +8,9 @@
 
 ## More
 
-- [Projects](https://sige25.dev/projects.html): Simon Gergely's projects: Lightweight Blocker, the FunPage TryHackMe CTF room and its write-up, and Quenchstone, an open-source RTS built by parallel Claude Code agents sharing one Unity Editor
+- [Projects](https://sige25.dev/projects.html): Some of my projects: Lightweight Blocker, FunPage CTF and Quenchstone
+- [FunPage CTF](https://sige25.dev/funpage-ctf.html): FunPage CTF — A beginner TryHackMe CTF room. Links to the room on TryHackMe and its write-up
+- [Quenchstone](https://sige25.dev/quenchstone.html): Quenchstone — An RTS built by parallel AI agents with custom skills
 - [Lightweight Blocker](https://sige25.dev/lightweight-blocker.html): Lightweight Blocker — A privacy aware site blocker. Links to browser extension pages for Firefox and Chrome, and the source on GitHub
 - [Swarm vs Hero](https://sige25.dev/swarmvshero/): Swarm vs Hero — command an evolving swarm against a lone champion that grows stronger with every unit it kills
 - [Funpage Write-Up](https://sige25.dev/content/writeups/funpage/): Funpage, TryHackMe room write-up by Simon Gergely
