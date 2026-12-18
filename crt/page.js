@@ -19,7 +19,9 @@ function personOf(meta) {
     return null;
 }
 
+/* Another site, or one of ours the page opens in a new tab (the write-up). */
 function isExternal(anchor) {
+    if (anchor.getAttribute('target') === '_blank') return true;
     try {
         return new URL(anchor.getAttribute('href'), location.href).origin !== location.origin;
     } catch (_) {
