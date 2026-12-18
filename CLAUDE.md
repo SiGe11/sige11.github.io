@@ -17,7 +17,7 @@ Four independent pieces share the repo:
 | `index.html`, `projects.html`, `lightweight-blocker.html` | the business card and its sub-pages. `css/style.css`, shared markup shape. |
 | `404.html` | what GitHub Pages serves for a missing address. Same shape, so terminal mode draws it too. |
 | `privacy.html` | privacy notice and licences. `css/style.css` + `css/legal.css`; terminal mode prints it too. |
-| `crt/` | terminal mode — a CRT/TUI overlay for the two pages above. |
+| `crt/` | terminal mode — a CRT/TUI overlay for the pages above. |
 | `content/writeups/funpage/` | a TryHackMe write-up. Self-contained, own CSS. |
 | `swarmvshero/` | a canvas game. Self-contained, own README, own tests. |
 
