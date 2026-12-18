@@ -14,7 +14,7 @@ Four independent pieces share the repo:
 
 | | |
 |---|---|
-| `index.html`, `lightweight-blocker.html` | the business card. `css/style.css`, shared markup shape. |
+| `index.html`, `projects.html`, `lightweight-blocker.html` | the business card and its sub-pages. `css/style.css`, shared markup shape. |
 | `404.html` | what GitHub Pages serves for a missing address. Same shape, so terminal mode draws it too. |
 | `privacy.html` | privacy notice and licences. `css/style.css` + `css/legal.css`; terminal mode prints it too. |
 | `crt/` | terminal mode — a CRT/TUI overlay for the two pages above. |
@@ -95,7 +95,7 @@ The site's entire dependency on `crt/` is one line before `</body>`:
 <script type="module" src="/crt/boot.js"></script>
 ```
 
-Only `index.html`, `lightweight-blocker.html` and `404.html` carry it. Delete
+Only `index.html`, `projects.html`, `lightweight-blocker.html` and `404.html` carry it. Delete
 the line and terminal mode is gone; the pages underneath are complete, working
 documents on their own. `boot.js` feature-gates on pointer, touch, UA and
 viewport, and lazy-loads everything else — on a phone `boot.js` is the only
@@ -115,7 +115,7 @@ it on again. A reload or a new tab starts with the tube again.
 ### The two views cannot drift
 
 `crt/page.js` reads the *live document* — `.info-block`'s `h1`/`h2`/`a[href]`
-and the JSON-LD block — rather than duplicating the content. That is why both
+and the JSON-LD block — rather than duplicating the content. That is why the
 root pages share the same markup shape:
 
 ```html
@@ -135,10 +135,16 @@ no terminal mode). A link to `/` (the blocker page's `← Home`) is left out of 
 list, because its `..` entry already goes home. The TUI header shows the
 JSON-LD `jobTitle` when there is one, else the meta description.
 
+`projects.html` nests a list per project (`h3`, a `p` about it, a `ul` of
+sub-links), but the TUI reads only the anchors: it shows one flat, numbered
+list, without the project names or the paragraphs. So a sub-link's text must
+make sense on its own next to its URL ("Room on TryHackMe", not "Room"), and
+a link that does not exist yet (itch.io) is plain text, not an `<a>`.
+
 The exception is `about.txt`, whose bio comes from `PROFILE` in `crt/vfs.js`.
 The profile links under it come from the JSON-LD `sameAs` list — the Person on
-`index.html` and the `author` on `lightweight-blocker.html` carry the same
-list; keep the two in step.
+`index.html` and the `author` on `projects.html` and `lightweight-blocker.html`
+carry the same list; keep the three in step.
 
 `vfs.js` also carries fabricated file sizes for `ls -l` — if you change a
 file's contents, nudge its listed size so `cat` and `ls` don't contradict each
@@ -195,7 +201,7 @@ photographic images get resized.
   The game links to the notice from its field guide by full URL
   (`PRIVACY_URL` in `swarmvshero/src/hud.js`), because it is also hosted
   away from this site; keep it absolute.
-- **The two root pages, the 404 page, the privacy page and the write-up carry a
+- **The root pages, the 404 page, the privacy page and the write-up carry a
   Content-Security-Policy `<meta>`** (GitHub Pages cannot send headers; `swarmvshero/` has none yet): `default-src 'self'; img-src 'self' data:` plus lockdowns. So
   no inline `<script>`, no `on…=` attributes and no `style=` attributes in
   markup. JSON-LD blocks are fine (never executed), and so is setting
