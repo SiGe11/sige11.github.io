@@ -54,7 +54,7 @@ once if a request fails, after three seconds (`CURTAIN_MAX`) if one stalls.
 | Key | Document view |
 |-----|----|
 | arrows / `j` `k` / Tab | move the selection |
-| Backspace | up to the site root (sub-pages only) |
+| Backspace | the `..` entry: up a level, where the page's `.back` link goes (sub-pages only) |
 | Enter, or a click | open the link |
 | `1`-`9` | jump to that entry |
 | `q` | to the console (`:q` also works) |
@@ -192,7 +192,9 @@ Latin; everything it renders stays in English.
 * **Every link in `.info-block` becomes a menu entry.** The host pages' privacy
   link lives in a `footer.site-foot` outside it for that reason: inside, it was
   entry 5, and it led to `privacy.html`, which has no terminal mode and no
-  glyph to bring it back.
+  glyph to bring it back. The one exception is a sub-page's `p.back` link:
+  `readPage()` hands it over as `back`, and it becomes the `..` entry, last
+  in the list — so `..` goes up to wherever the plain page's way back goes.
 * **The privacy notice is `privacy.html` itself**, fetched on first use
   (`default-src 'self'` covers the fetch) and parsed with `DOMParser`.
   `notice.js` reads the children of `.legal`: `h1` plus `.subtitle` make the
@@ -244,6 +246,18 @@ and out, the glyph's focus ring, staying plain after leaving, a reload,
 reduced motion, the 404 page, and a phone-shaped context requesting nothing
 under `crt/` but `boot.js`. No console errors or CSP reports. Not re-run in
 real Safari, with axe-core, or against the back/forward cache.
+
+After `..` moved to the end of the list and took its target from `.back`
+(December 2026), at 800x520, 1280x800, 1920x1080 and 2560x1440 on Chromium
+161, Chrome 159, Firefox 162 and WebKit 27.2 (Playwright): `..` last on every
+sub-page and absent on the home page, the first link selected on load, the
+numbering unchanged, Backspace and End+Enter landing on `projects.html` from
+a project page and on `/` from `projects.html` and the 404, ArrowUp from the
+first entry wrapping to `..`, `1` opening the first link, the BKSP hint only
+where there is a `..`, the roll band's path unchanged after the move to
+`transform` (-25% to 105% of the screen), and no console errors. Not run in
+real Safari (`safaridriver` could not start a session), with axe-core, or
+against the back/forward cache.
 
 Floor is roughly Chrome/Edge 86, Firefox 78, Safari 14 — ES modules,
 `replaceChildren` (which has a fallback) and custom properties. Older

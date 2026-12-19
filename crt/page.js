@@ -51,8 +51,12 @@ export function siteName(href) {
 }
 
 /**
+ * `back` is the sub-page's own way back (`p.back a`), kept out of `links`:
+ * the terminal draws it as its `..` entry instead.
+ *
  * @returns {{title:string, subtitle:string, role:string, description:string,
  *            links:Array<{label:string, href:string, external:boolean}>,
+ *            back:{label:string, href:string}|null,
  *            profiles:string[]}}
  */
 export function readPage() {
@@ -65,16 +69,26 @@ export function readPage() {
         document.querySelector('meta[name="description"]')?.content?.trim() ||
         meta.description || '';
 
-    const links = Array.from(block.querySelectorAll('a[href]'))
+    const anchors = Array.from(block.querySelectorAll('a[href]'))
         .filter((a) => {
             const href = a.getAttribute('href');
             return href && !href.startsWith('#') && !href.startsWith('javascript:');
-        })
+        });
+    const backAnchor = anchors.find((a) => a.closest('.back')) || null;
+
+    const links = anchors
+        .filter((a) => a !== backAnchor)
         .map((a) => ({
             label: text(a),
             href: new URL(a.getAttribute('href'), location.href).href,
             external: isExternal(a),
         }));
+
+    // "← Projects" reads as "Projects": the arrow is the plain page's.
+    const back = backAnchor && {
+        label: text(backAnchor).replace(/^[\s←<]+/, ''),
+        href: new URL(backAnchor.getAttribute('href'), location.href).href,
+    };
 
     return {
         title: text(block.querySelector('h1')) || meta.name || document.title,
@@ -82,6 +96,7 @@ export function readPage() {
         role: meta.jobTitle || '',
         description,
         links,
+        back,
         // The person's profiles elsewhere, from the JSON-LD `sameAs` — the
         // same on every page, unlike the links a page happens to carry.
         profiles: person ? [].concat(person.sameAs || []).filter((u) => typeof u === 'string') : [],

@@ -205,9 +205,14 @@
 }
 
 /* The bright band that rolls down a tired tube. Parked off the top edge
-   until crt.js starts a pass; the gaps between passes are irregular. */
+   until crt.js starts a pass; the gaps between passes are irregular.
+   Moved by transform, not `top`: a pass is 7.5s of every ~10, and `top`
+   meant a style, layout and paint on every one of its frames. A transform's
+   percentages are of the band's own 22%, so -113.64% is -25% of the screen
+   and 477.27% is 105%. */
 .crt__roll {
     position: absolute;
+    top: 0;
     left: 0;
     right: 0;
     height: 22%;
@@ -218,7 +223,7 @@
         rgba(120, 255, 160, 0.045) 45%,
         rgba(120, 255, 160, 0.075) 55%,
         rgba(120, 255, 160, 0) 100%);
-    top: -25%;
+    transform: translateY(-113.64%);
 }
 
 .crt__roll.is-live {
@@ -462,8 +467,8 @@
 }
 
 @keyframes crt-roll {
-    from { top: -25%; }
-    to   { top: 105%; }
+    from { transform: translateY(-113.64%); }
+    to   { transform: translateY(477.27%); }
 }
 
 @keyframes crt-flicker {

@@ -43,6 +43,18 @@ html, body {
     text-align: left;
 }
 
+/* Every page's text starts where the home page's does: one column, as wide
+   as the home page's title ("Simon Gergely" in Open Sans Bold at 2.25rem is
+   258.2px, 16.14rem), centred. Left to size itself, each page's block was
+   centred on its own width, and the title jumped from page to page. Rename
+   the home page and this wants measuring again. Anything wider runs past
+   the column to the right. Only the business-card pages: not the privacy
+   page (.legal), nor the write-up, whose header is not a <main>. */
+main > .info-block:not(.legal) {
+    --column: 16.14rem;
+    width: var(--column);
+}
+
 h1 {
     font-size: 2.25rem;
     margin-bottom: 0.25rem;
@@ -56,6 +68,19 @@ h2,
     margin-bottom: 1rem;
     font-weight: 400;
     color: #26719f;
+}
+
+/* The one-line description under a page's title stays on one line, running
+   past the column to the right rather than wrapping inside it. The cap is
+   the room left between the centred column's left edge and the screen's
+   right edge, less 1rem — the whole screen once it is narrower than the
+   column. Only a narrow screen wraps it (Quenchstone's, under about 715px:
+   every phone held upright), and then at the screen's edge, never past it,
+   balanced so no word is left on a line of its own. */
+main > .info-block:not(.legal) > h1 + h2 {
+    width: max-content;
+    max-width: calc(min(50vw + var(--column) / 2, 100vw) - 1rem);
+    text-wrap: balance;
 }
 
 ul {

@@ -131,13 +131,26 @@ link to the page adds it to the TUI automatically; nothing in `crt/` needs
 editing. The flip side: **a link that must not be a menu entry goes outside
 `.info-block`** — the privacy link lives in `<footer class="site-foot">` after
 `</main>` for that reason (inside, it became an entry leading to a page with
-no terminal mode). A link to `/` (the blocker page's `← Home`) is left out of the TUI
-list, because its `..` entry already goes home. The TUI header shows the
-JSON-LD `jobTitle` when there is one, else the meta description.
+no terminal mode). A sub-page's way back (`<p class="back">`) is not a
+numbered entry either: the TUI makes it the `..` entry, last in the list,
+going where that link goes — a project page's `← Projects` up to the
+projects list, `projects.html`'s and the 404's `← Home` home — and any other
+link to the same place is dropped from the list. The TUI header
+shows the JSON-LD `jobTitle` when there is one, else the meta description
+without its "Links to …" sentence (`withoutLinkList()` in `crt/pageview.js`):
+a search result needs to say what the page links to, the TUI shows the list
+right under it.
 
 `projects.html` is a plain list of project names, like the home page; each
 project has its own page shaped like `lightweight-blocker.html` (title, a
-lowercase one-line `h2` with no full stop, its links, `← Home`). A link that
+lowercase one-line `h2` with no full stop, its links, `← Projects`). The
+`h2` stays on one line, running past the column to the right; only a narrow
+screen wraps it — for Quenchstone's, under about 715px, so every upright
+phone. The column is the same on every one of these pages, so the text starts
+where the home page's does and does not jump between pages: it is as wide as
+the home page's title (`--column: 16.14rem` in `css/style.css`, measured from
+"Simon Gergely" in Open Sans Bold) and centred. Change the home page's title
+and that width wants measuring again. A link that
 does not exist yet (itch.io) is plain text, not an `<a>`, so the TUI skips it.
 
 The exception is `about.txt`, whose bio comes from `PROFILE` in `crt/vfs.js`.

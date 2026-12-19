@@ -32,35 +32,48 @@ const HINT_BACK = 'Q back';
 const LIST_MAX = 100;   // columns; beyond this the leaders just get silly
 const TEXT_MAX = 72;    // the notice's measure, as about.txt's
 
-/** The page's links, with a `..` entry first when this is not the site
-    root — otherwise a sub-page is a one-way trip. */
+/** The page's links, with a `..` entry last when this is not the site
+    root — otherwise a sub-page is a one-way trip. `..` goes where the
+    page's own way back (`.back`) goes, so a project page leads up to the
+    projects list; a sub-page without one leads home. */
 function buildItems(page) {
     const root = new URL('/', location.href).href;
     // Paths only: a query string or #fragment must not make the home page
     // look like a sub-page and add a `..` back to itself.
     const here = new URL(location.pathname.replace(/index\.html?$/, ''), location.href).href;
     const onRoot = here === root;
-    const items = [];
+    const up = page.back || { label: '', href: root };
+
+    const items = page.links
+        // A link to where `..` goes would be the same entry twice.
+        .filter((link) => onRoot || link.href !== up.href)
+        .map((link, i) => ({ ...link, marker: String(i + 1) }));
 
     if (!onRoot) {
         items.push({
-            label: 'Back to ' + prettyUrl(root),
-            href: root,
+            label: 'Back to ' + (up.label || prettyUrl(up.href)),
+            href: up.href,
             external: false,
             marker: '..',
         });
     }
-    page.links
-        // The page's own link home is what `..` already is.
-        .filter((link) => onRoot || link.href !== root)
-        .forEach((link, i) => items.push({ ...link, marker: String(i + 1) }));
     return items;
+}
+
+/** A meta description less its "Links to …" sentence: a search result has
+    to say what the page links to, but on screen the list is right under it.
+    A full stop inside a word (sige25.dev) does not end the sentence. */
+function withoutLinkList(description) {
+    return description
+        .replace(/(^|\.)\s*Links? to\b[\s\S]*?(?:\.(?=\s|$)|$)/gi, '$1')
+        .trim();
 }
 
 export function createPageView(screen) {
     const page = readPage();
     const items = buildItems(page);
-    const canGoBack = items.length > 0 && items[0].marker === '..';
+    const backIndex = items.findIndex((item) => item.marker === '..');
+    const canGoBack = backIndex >= 0;
 
     let selected = 0;
     let command = null;   // null = no command line, string = what has been typed
@@ -146,7 +159,7 @@ export function createPageView(screen) {
         });
         // A person's page says what they do; the meta description is
         // written for search results and reads like it on screen.
-        const blurb = page.role || page.description;
+        const blurb = page.role || withoutLinkList(page.description);
         if (blurb) {
             const body = wrap(blurb, Math.max(24, Math.min(inner() - 8, 66)))
                 .map((row) => [{ t: indent }, { t: row, c: 'crt-dim' }]);
@@ -378,7 +391,7 @@ export function createPageView(screen) {
             case ':':
                 command = ''; message = null; draw(); return true;
             case 'Backspace':
-                if (canGoBack) activate(0);
+                if (canGoBack) activate(backIndex);
                 return true;
             case 'Escape':
                 screen.close(); return true;
