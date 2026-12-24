@@ -219,9 +219,13 @@ export function createShell(screen, options = {}) {
 
         Where a command goes, only what can be run is offered: commands
         and executables — and once the word starts with `./` it names a
-        file, so the commands drop out (`./ex` is not `exit`). */
+        file, so the commands drop out (`./ex` is not `exit`).
+
+        The word is the one the caret is at the end of; what follows the
+        caret stays as it is. */
     function complete() {
-        const parts = input.split(/\s+/);
+        const tail = input.slice(caret);
+        const parts = input.slice(0, caret).split(/\s+/);
         const word = parts[parts.length - 1] || '';
         const bare = (name) => name.replace(/^\.\//, '');
         const prefix = bare(word);
@@ -246,8 +250,9 @@ export function createShell(screen, options = {}) {
         if (hits.length === 1 || shared.length > prefix.length) {
             const dotted = word.startsWith('./') || hits.every((h) => h.startsWith('./'));
             parts[parts.length - 1] = (dotted ? './' : '') + shared;
-            input = parts.join(' ');
-            caret = input.length;
+            const head = parts.join(' ');
+            input = head + tail;
+            caret = head.length;
         } else {
             print([{ t: prompt, c: 'crt-dim' }, { t: input }]);
             print(...columns(hits.map((hit) => ({ t: hit, c: 'crt-dim' }))));

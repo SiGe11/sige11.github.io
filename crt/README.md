@@ -48,6 +48,8 @@ a **curtain** — a black sheet over the page, styled from script — so the
 light page never shows while `crt.css` and the modules are on their way. The
 curtain comes off once the tube is up, and also when it never arrives: at
 once if a request fails, after three seconds (`CURTAIN_MAX`) if one stalls.
+In that last case the tube no longer opens by itself when the files do land:
+the visitor is reading the page by then, and has the glyph.
 
 ## Keys
 
@@ -80,7 +82,8 @@ keys as above, Tab for its links, `~` past the end, a reverse-video prompt
 line that reads `(END)` at the end, and `q` (or Esc, or a click on `Q quit`)
 back to the prompt with the console as it was. Tab
 completes as bash does (unique match, then the shared prefix, then a listing
-in columns; dotfiles only once the word starts with `.`). Where a command
+in columns; dotfiles only once the word starts with `.`), on the word at the
+caret. Where a command
 goes it offers what can be run — commands and executables — and a word
 starting with `./` names a file, so the commands drop out. Up walks the
 history, Ctrl+L
@@ -136,6 +139,10 @@ Latin; everything it renders stays in English.
   `[data-view="page"]` and hides it via `.is-idle` when the mouse stops. It
   is a PNG data URI because **Safari rejects an SVG cursor** and would fall
   back to the arrow.
+* **Hover follows `mousemove`, and only when the coordinates changed**
+  (`onPointerMove()` in `crt.js`). A redraw puts a new row under a resting
+  pointer, and browsers fire `mouseover` for that: with `mouseover` the
+  selection snapped back on every arrow key.
 * **The exit button** keys its visible state off `:active` as well as
   `:focus`, because **Safari does not focus a button on mousedown** — on
   `:focus` alone it shrinks back to a pixel between press and release and

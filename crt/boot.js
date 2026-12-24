@@ -108,11 +108,12 @@ function loadStyles() {
 let pending = null;
 
 /** Resolves with the screen once it is up, or with nothing when a module
-    or the stylesheet failed — the plain site then stays as it is. */
-function start(options) {
+    or the stylesheet failed, or when `wanted` says it came too late — the
+    plain site then stays as it is. */
+function start(options, wanted = () => true) {
     if (!pending) pending = import(new URL('crt.js', MODULE_BASE).href);
     return Promise.all([pending, loadStyles()])
-        .then(([mod]) => mod.open({ ...options, memory }))
+        .then(([mod]) => (wanted() ? mod.open({ ...options, memory }) : undefined))
         .catch(() => { /* module or stylesheet failed */ });
 }
 
@@ -131,6 +132,7 @@ const CURTAIN_LINGER = 320;         // ms: outlasts the reduced-motion fade-in
 
 let curtain = null;
 let curtainTimer = 0;
+let gaveUp = false;                 // the page was shown instead: leave it be
 
 function drawCurtain() {
     curtain = document.createElement('div');
@@ -144,7 +146,10 @@ function drawCurtain() {
     style.zIndex = '2147482000';    // over the page, under the screen
     style.background = CURTAIN_COLOR;
     document.body.appendChild(curtain);
-    curtainTimer = setTimeout(liftCurtain, CURTAIN_MAX);
+    curtainTimer = setTimeout(() => {
+        gaveUp = true;
+        liftCurtain();
+    }, CURTAIN_MAX);
 }
 
 function liftCurtain() {
@@ -209,7 +214,9 @@ function init() {
 
     // The crawl is worth watching once; after that, following a link inside
     // the terminal should just land in the terminal.
-    start({ instant: bootedBefore() }).then((screen) => {
+    // Not once the curtain has given up: by then the page is being read, and
+    // the glyph is there for whoever wants the tube.
+    start({ instant: bootedBefore() }, () => !gaveUp).then((screen) => {
         if (screen) setTimeout(liftCurtain, CURTAIN_LINGER);
         else liftCurtain();
     });

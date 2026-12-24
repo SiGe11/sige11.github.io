@@ -323,7 +323,14 @@ function createScreen(memory) {
         if (text && !closing && view && view.paste) view.paste(text);
     }
 
-    function onPointerOver(event) {
+    /* Hover selects only when the mouse has really moved. A redraw replaces
+       the row under a resting pointer, and the browser reports that as the
+       mouse arriving: the selection would snap back on every arrow key. */
+    let pointerAt = '';
+    function onPointerMove(event) {
+        const at = event.clientX + ',' + event.clientY;
+        if (at === pointerAt) return;
+        pointerAt = at;
         const target = event.target.closest('[data-index]');
         if (target && view && view.hover) view.hover(Number(target.dataset.index));
     }
@@ -460,7 +467,7 @@ function createScreen(memory) {
         field.addEventListener('compositionstart', () => { composing = true; });
         field.addEventListener('compositionend', () => { composing = false; flushField(); });
         field.addEventListener('input', flushField);
-        buffer.addEventListener('mouseover', onPointerOver);
+        buffer.addEventListener('mousemove', onPointerMove);
         buffer.addEventListener('click', onClick);
         root.addEventListener('mouseup', onMouseUp);
         root.addEventListener('mousemove', onMouseMove);
@@ -482,7 +489,7 @@ function createScreen(memory) {
 
         document.removeEventListener('keydown', onKeyDown, true);
         document.removeEventListener('paste', onPaste, true);
-        buffer.removeEventListener('mouseover', onPointerOver);
+        buffer.removeEventListener('mousemove', onPointerMove);
         buffer.removeEventListener('click', onClick);
         root.removeEventListener('mouseup', onMouseUp);
         root.removeEventListener('mousemove', onMouseMove);
